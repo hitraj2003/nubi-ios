@@ -58,7 +58,7 @@ private struct Clips: View {
         VStack(spacing: 10) {
             HStack(spacing: 10) {
                 // The button of iOS: with it the phone does not ask each time.
-                PasteButton(payloadType: String.self) { texts in Task { @MainActor in if let text = texts.first { await send(Data(text.utf8), "text") } } }.buttonBorderShape(.capsule).tint(Ink.tile)
+                PasteButton(payloadType: String.self) { texts in Task { @MainActor in if let text = texts.first { await send(Data(text.utf8), "text") } } }.buttonBorderShape(.capsule).tint(Ink.text)
                 PhotosPicker(selection: $photo, matching: .images) { Label("Photo to PC", systemImage: "photo").font(.nubi(17, bold: true)).frame(maxWidth: .infinity, minHeight: 48).background(Ink.tile, in: .capsule) }.buttonStyle(.plain)
             }
             .disabled(busy)

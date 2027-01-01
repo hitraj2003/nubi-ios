@@ -79,6 +79,6 @@ struct Updates: View {
             } label: { Row(icon: "arrow.triangle.2.circlepath", title: looking ? "Looking for an update" : "Look for an update", detail: said.isEmpty ? "This is version \(Release.own)" : said) }
                 .buttonStyle(Card(fill: .clear, press: Ink.press, radius: 16)).disabled(looking)
         }
-        Toggle(isOn: $daily) { VStack(alignment: .leading, spacing: 1) { Text("Look by itself").font(.nubi(17, bold: true)); Text("Once a day, on GitHub").font(.nubi(15)).foregroundStyle(Ink.quiet) } }.tint(Ink.ok).padding(8)
+        Toggle(isOn: $daily) { HStack(spacing: 14) { Image(systemName: "calendar").frame(width: 24).accessibilityHidden(true); VStack(alignment: .leading, spacing: 1) { Text("Look by itself").font(.nubi(17, bold: true)); Text("Once a day, on GitHub").font(.nubi(15)).foregroundStyle(Ink.quiet) } } }.tint(Ink.ok).padding(8)
     }
 }
