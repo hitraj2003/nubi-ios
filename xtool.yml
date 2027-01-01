@@ -1,3 +1,4 @@
 version: 1
 bundleID: app.nubi.phone
 infoPath: Info.plist
+iconPath: Icon.png

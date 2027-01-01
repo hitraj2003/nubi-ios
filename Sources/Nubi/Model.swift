@@ -134,6 +134,8 @@ final class Hub {
     var said: String?
     /// Counts what the PCs did, for the vibration.
     var worked = 0
+    /// A newer version of this app, when there is one.
+    var update: Release?
     var tab = 0
     /// What is open in the tab with the agents.
     var agentPath = NavigationPath()
@@ -179,6 +181,7 @@ final class Hub {
         leaving?.cancel(); leaving = nil
         active = true
         for pc in pcs { pc.start() }
+        Task { await Release.lookSometimes(self) }
     }
 
     /// The app is left. iOS lets it go on for about 30 seconds; so long it still hears what happens.

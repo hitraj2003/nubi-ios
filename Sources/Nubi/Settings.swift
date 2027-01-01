@@ -30,6 +30,7 @@ struct Settings: View {
                 link("iphone.slash", "If you lose this phone") { Lost() }
                 Heading("This app")
                 link("bell", "Notifications") { NoticeSettings() }
+                Updates()
                 if let end = Expiry.app {
                     Row(icon: "calendar", title: "Opens until \(end.formatted(.dateTime.day().month(.wide)))", detail: "Then put it on again from the PC. A free Apple account allows 7 days. Nubi reminds you the day before.")
                 }

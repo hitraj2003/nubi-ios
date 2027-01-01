@@ -9,6 +9,7 @@ struct Home: View {
         ScrollView {
             VStack(spacing: 0) {
                 top
+                UpdateRow().padding(.horizontal, 16).padding(.top, 12)
                 VStack(spacing: 8) {
                     if store.pc != .offline { agents; sound } else if store.internet && !store.trying && store.refused == nil { back }
                 }

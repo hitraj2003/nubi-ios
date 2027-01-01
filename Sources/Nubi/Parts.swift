@@ -108,6 +108,9 @@ struct NeedCard: View {
     let agent: Agent
     /// The PC it runs on, where there are several.
     var pc = ""
+    /// With large text the name needs the whole line.
+    @Environment(\.dynamicTypeSize) private var size
+    private var waiting: some View { Ago(agent: agent, before: "Waiting ").font(.nubi(15)).foregroundStyle(Ink.warn) }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
@@ -115,8 +118,9 @@ struct NeedCard: View {
                 Text(agent.name).font(.nubi(15, bold: true)).lineLimit(1)
                 if !pc.isEmpty { Text(pc).font(.nubi(15)).foregroundStyle(Ink.quiet).lineLimit(1) }
                 Spacer()
-                Ago(agent: agent, before: "Waiting ").font(.nubi(15)).foregroundStyle(Ink.warn)
+                if !size.isAccessibilitySize { waiting }
             }
+            if size.isAccessibilitySize { waiting }
             Text(agent.state == .permission ? "Wants your OK" : agent.questions.first?.text ?? "Asks something on the PC").font(.nubi(20, bold: true)).multilineTextAlignment(.leading)
             if agent.state == .permission {
                 Text(agent.command.replacingOccurrences(of: "\n", with: " ")).font(.code(14)).lineLimit(1)
